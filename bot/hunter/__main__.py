@@ -33,12 +33,13 @@ def main() -> int:
     print(f"Total nouveaux : {total_new}")
 
     # 2. Embeddings
-    rows = db.fetch_unenriched(conn)
-    if rows:
+    embedded = 0
+    while rows := db.fetch_unenriched(conn):
         vectors = enrich.embed([f"{title}\n\n{body}"[:2000] for _, title, body in rows])
         for (pid, _, _), vec in zip(rows, vectors):
             db.save_embedding(conn, pid, vec)
-        print(f"Embeddings calculés : {len(rows)}")
+        embedded += len(rows)
+    print(f"Embeddings calculés : {embedded}")
 
     # 3. Classement (seulement si une clé LLM est configurée)
     if config.ANTHROPIC_API_KEY:
