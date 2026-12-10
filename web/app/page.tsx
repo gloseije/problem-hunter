@@ -17,6 +17,7 @@ export default async function Home({ searchParams }: { searchParams: Promise<Rec
     if (f.status !== "a_lire") q.set("status", f.status);
     if (f.source) q.set("source", f.source);
     if (f.category) q.set("category", f.category);
+    if (f.kind) q.set("kind", f.kind);
     if (f.sort !== "interet") q.set("sort", f.sort);
     const s = q.toString();
     return s ? `/?${s}` : "/";
@@ -39,11 +40,20 @@ export default async function Home({ searchParams }: { searchParams: Promise<Rec
       </header>
 
       <nav className="sections" aria-label="Rubriques">
-        <Link href={href({ category: null })} className={filters.category ? "section" : "section active"}>
+        <Link
+          href={href({ category: null, kind: null })}
+          className={filters.category || filters.kind ? "section" : "section active"}
+        >
           Tout
         </Link>
+        <Link
+          href={href({ category: null, kind: "idee" })}
+          className={filters.kind === "idee" && !filters.category ? "section active" : "section"}
+        >
+          Idées
+        </Link>
         {CATEGORIES.map((c) => (
-          <Link key={c} href={href({ category: c })} className={c === filters.category ? "section active" : "section"}>
+          <Link key={c} href={href({ category: c, kind: null })} className={c === filters.category ? "section active" : "section"}>
             {CATEGORY_LABELS[c]}
           </Link>
         ))}

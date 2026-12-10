@@ -17,12 +17,12 @@ def insert_new(conn: psycopg.Connection, problems: list[Problem]) -> list[int]:
         for p in problems:
             cur.execute(
                 """
-                INSERT INTO problems (source, external_id, url, title, body, tags, score, author, posted_at)
-                VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s)
+                INSERT INTO problems (source, external_id, url, title, body, tags, score, author, posted_at, kind)
+                VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s, %s)
                 ON CONFLICT DO NOTHING
                 RETURNING id
                 """,
-                (p.source, p.external_id, p.url, p.title, p.body, p.tags, p.score, p.author, p.posted_at),
+                (p.source, p.external_id, p.url, p.title, p.body, p.tags, p.score, p.author, p.posted_at, p.kind),
             )
             row = cur.fetchone()
             if row:
@@ -54,6 +54,15 @@ def fetch_unclassified(conn: psycopg.Connection, limit: int = 50) -> list[tuple[
 
 def save_classification(conn: psycopg.Connection, problem_id: int, data: dict) -> None:
     conn.execute(
-        "UPDATE problems SET category = %s, difficulty = %s, interest = %s, summary = %s WHERE id = %s",
-        (data.get("category"), data.get("difficulty"), data.get("interest"), data.get("summary"), problem_id),
+        """UPDATE problems
+              SET category = %s, difficulty = %s, interest = %s, summary = %s, kind = coalesce(%s, kind)
+            WHERE id = %s""",
+        (
+            data.get("category"),
+            data.get("difficulty"),
+            data.get("interest"),
+            data.get("summary"),
+            data.get("kind") if data.get("kind") in ("probleme", "idee") else None,
+            problem_id,
+        ),
     )

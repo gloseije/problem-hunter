@@ -41,12 +41,16 @@ export const SORTS = {
 } as const;
 export type Sort = keyof typeof SORTS;
 
+export const KINDS = ["probleme", "idee"] as const;
+export type Kind = (typeof KINDS)[number];
+
 export const PAGE_SIZE = 20;
 
 export type Filters = {
   status: Status;
   source: Source | null;
   category: Category | null;
+  kind: Kind | null;
   sort: Sort;
 };
 
@@ -58,6 +62,7 @@ export type FeedItem = {
   excerpt: string | null;
   summary: string | null;
   category: string | null;
+  kind: Kind;
   difficulty: number | null;
   interest: number | null;
   score: number;

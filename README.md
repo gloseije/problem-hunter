@@ -1,6 +1,6 @@
 # Problem Hunter
 
-Un bot qui collecte chaque jour des problèmes techniques postés en ligne (GitHub, Stack Overflow, Hacker News, forums Discourse), les trie avec de l'IA, et un site pour les parcourir et choisir lesquels résoudre en construisant un petit logiciel.
+Un bot qui collecte chaque jour des problèmes techniques et des idées de projets postés en ligne (GitHub, Stack Overflow, Hacker News, forums Discourse, dépôt open-source-ideas), les trie avec de l'IA, et un site pour les parcourir et choisir lesquels résoudre en construisant un petit logiciel.
 
 Projet d'apprentissage, pas un produit.
 
@@ -55,6 +55,10 @@ cd web
 npm install
 DATABASE_URL=... npm run dev
 ```
+
+## Idées de projets
+
+Le bot repère aussi les idées : commentaires Hacker News contenant « I wish there was », « someone should build », « I would pay for »…, et les issues du dépôt `open-source-ideas/ideas`. Le LLM peut aussi requalifier un problème en idée. Elles ont leur rubrique **Idées** dans l'app.
 
 ## Personnaliser
 

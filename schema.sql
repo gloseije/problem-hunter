@@ -25,9 +25,12 @@ CREATE TABLE problems (
   status       TEXT NOT NULL DEFAULT 'a_lire'
                CHECK (status IN ('a_lire','interessant','en_cours','resolu','ignore')),
   notes        TEXT,
+  -- 'probleme' (à résoudre) ou 'idee' (outil qui n'existe pas encore)
+  kind         TEXT NOT NULL DEFAULT 'probleme' CHECK (kind IN ('probleme','idee')),
   UNIQUE (source, external_id)
 );
 
+CREATE INDEX problems_kind_idx      ON problems (kind);
 CREATE INDEX problems_status_idx    ON problems (status);
 CREATE INDEX problems_collected_idx ON problems (collected_at DESC);
 CREATE INDEX problems_embedding_idx ON problems USING hnsw (embedding vector_cosine_ops);

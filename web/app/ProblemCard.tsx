@@ -17,9 +17,14 @@ export function Level({ value, label }: { value: number | null; label: string })
   );
 }
 
-export function SourceLine({ p }: { p: Pick<FeedItem, "source" | "category" | "posted_at" | "collected_at"> }) {
+export function SourceLine({
+  p,
+}: {
+  p: Pick<FeedItem, "source" | "category" | "posted_at" | "collected_at"> & { kind?: string };
+}) {
   return (
     <div className="kicker">
+      {p.kind === "idee" && <span className="idea-badge">Idée</span>}
       <span className={`src src-${p.source}`}>{SOURCE_LABELS[p.source as Source] ?? p.source}</span>
       {p.category && <span className="rubrique">{CATEGORY_LABELS[p.category as Category] ?? p.category}</span>}
       <span className="time" suppressHydrationWarning>

@@ -16,14 +16,14 @@ export default async function ProblemPage({ params }: { params: Promise<{ id: st
 
   const rows = (await sql`
     SELECT id, source, url, title, body, tags, score, author, posted_at, collected_at,
-           category, difficulty, interest, summary, status, notes
+           category, kind, difficulty, interest, summary, status, notes
       FROM problems WHERE id = ${id}`) as Problem[];
   const p = rows[0];
   if (!p) notFound();
 
   // « À lire aussi » : les plus proches par distance cosinus entre embeddings (pgvector).
   const similar = (await sql`
-    SELECT o.id, o.source, o.title, o.summary, o.category, o.difficulty, o.interest, o.score,
+    SELECT o.id, o.source, o.title, o.summary, o.category, o.kind, o.difficulty, o.interest, o.score,
            o.status, o.posted_at, o.collected_at,
            nullif(left(regexp_replace(coalesce(o.body, ''), '[[:space:]]+', ' ', 'g'), 220), '') AS excerpt
       FROM problems o, problems me

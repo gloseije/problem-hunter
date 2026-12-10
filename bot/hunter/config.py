@@ -40,4 +40,18 @@ DISCOURSE_FORUMS = [
     "https://community.openai.com",
 ]
 
+# Idées : phrases qui trahissent un besoin non couvert (cherchées sur Hacker News).
+IDEA_PHRASES = [
+    "i wish there was",
+    "someone should build",
+    "i would pay for",
+    "why is there no",
+    "is there a tool that",
+]
+
+# Idées : dépôts GitHub où chaque issue est une idée de projet.
+GITHUB_IDEA_QUERIES = [
+    "repo:open-source-ideas/ideas is:issue is:open",
+]
+
 USER_AGENT = "problem-hunter/0.1 (projet d'apprentissage personnel)"

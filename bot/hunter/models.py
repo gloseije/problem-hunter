@@ -15,6 +15,7 @@ class Problem:
     score: int = 0
     author: str | None = None
     posted_at: datetime | None = None
+    kind: str = "probleme"  # "probleme" ou "idee"
 
     def text_for_ai(self, max_chars: int = 2000) -> str:
         return f"{self.title}\n\n{self.body}"[:max_chars]

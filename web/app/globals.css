@@ -97,6 +97,11 @@ button { font: inherit; color: inherit; }
 .src-hackernews { color: #f0652f; }
 .src-discourse { color: #12937f; }
 .rubrique { color: var(--ink-2); font-weight: 600; }
+.idea-badge {
+  background: #f6c344; color: #2b2100; font-weight: 700; font-size: 11px; letter-spacing: 0.04em;
+  text-transform: uppercase; padding: 1px 6px; border-radius: 4px;
+}
+.kicker > .idea-badge + *::before { content: none; margin: 0; }
 
 .headline {
   margin: 6px 0 4px; font-family: var(--serif); font-weight: 700; font-size: 19px; line-height: 1.28;

@@ -22,8 +22,8 @@ def embed(texts: list[str]):
     return list(_embedder.embed(texts))
 
 
-PROMPT = """Tu tries des problèmes techniques postés en ligne pour un développeur qui veut \
-s'entraîner en construisant de petits logiciels qui les résolvent.
+PROMPT = """Tu tries des problèmes techniques et des idées de projets postés en ligne, pour un \
+développeur qui veut s'entraîner en construisant de petits logiciels.
 
 Problème :
 <<<
@@ -32,11 +32,13 @@ Problème :
 
 Réponds UNIQUEMENT avec un objet JSON :
 {{
+  "kind": "idee" si le texte exprime un besoin, un produit ou un outil qui n'existe pas encore \
+(« j'aimerais qu'il existe… », « je paierais pour… »), sinon "probleme",
   "category": une valeur parmi {categories},
   "difficulty": 1 à 5 (1 = un après-midi, 5 = plusieurs semaines),
   "interest": 1 à 5 (5 = problème général, réutilisable, qu'un petit outil autonome pourrait résoudre ; \
 1 = bug propre à un seul dépôt ou question de configuration),
-  "summary": une phrase en français qui décrit le problème à résoudre
+  "summary": une phrase en français qui décrit le problème à résoudre ou l'outil à construire
 }}"""
 
 

@@ -3,6 +3,7 @@ import {
   STATUSES,
   SOURCES,
   CATEGORIES,
+  KINDS,
   SORTS,
   PAGE_SIZE,
   type Filters,
@@ -21,6 +22,7 @@ export function parseFilters(raw: Record<string, unknown>): Filters {
     status: pick(raw.status, Object.keys(STATUSES) as Status[]) ?? "a_lire",
     source: pick(raw.source, SOURCES),
     category: pick(raw.category, CATEGORIES),
+    kind: pick(raw.kind, KINDS),
     sort: pick(raw.sort, Object.keys(SORTS) as Sort[]) ?? "interet",
   };
 }
@@ -38,16 +40,17 @@ const ORDER_BY: Record<Sort, string> = {
 export async function getFeed(f: Filters, offset = 0): Promise<{ items: FeedItem[]; hasMore: boolean }> {
   const safeOffset = Math.max(0, Math.floor(offset));
   const rows = (await sql.query(
-    `SELECT id, source, title, summary, category, difficulty, interest, score, status,
+    `SELECT id, source, title, summary, category, kind, difficulty, interest, score, status,
             posted_at, collected_at,
             nullif(left(regexp_replace(coalesce(body, ''), '\\s+', ' ', 'g'), 220), '') AS excerpt
        FROM problems
       WHERE status = $1
         AND ($2::text IS NULL OR source = $2)
         AND ($3::text IS NULL OR category = $3)
+        AND ($4::text IS NULL OR kind = $4)
       ORDER BY ${ORDER_BY[f.sort]}
-      LIMIT $4 OFFSET $5`,
-    [f.status, f.source, f.category, PAGE_SIZE + 1, safeOffset],
+      LIMIT $5 OFFSET $6`,
+    [f.status, f.source, f.category, f.kind, PAGE_SIZE + 1, safeOffset],
   )) as FeedItem[];
   return { items: rows.slice(0, PAGE_SIZE), hasMore: rows.length > PAGE_SIZE };
 }
