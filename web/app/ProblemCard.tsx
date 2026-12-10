@@ -42,7 +42,7 @@ export function ProblemCard({ p, variant = "row" }: { p: FeedItem; variant?: "he
       <div className="story-foot">
         <Level value={p.interest} label="Intérêt" />
         <Level value={p.difficulty} label="Difficulté" />
-        {p.score > 0 && <span className="score">{p.score} réactions</span>}
+        {p.score > 0 && <span className="score">{p.score} {p.score > 1 ? "réactions" : "réaction"}</span>}
         <BookmarkButton id={p.id} status={p.status} />
       </div>
     </article>

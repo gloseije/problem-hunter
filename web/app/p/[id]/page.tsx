@@ -48,7 +48,7 @@ export default async function ProblemPage({ params }: { params: Promise<{ id: st
           {p.summary && <p className="reader-lead">{p.summary}</p>}
           <div className="byline">
             {p.author && <span>par {p.author}</span>}
-            {p.score > 0 && <span>{p.score} réactions</span>}
+            {p.score > 0 && <span>{p.score} {p.score > 1 ? "réactions" : "réaction"}</span>}
             <Level value={p.interest} label="Intérêt" />
             <Level value={p.difficulty} label="Difficulté" />
           </div>
