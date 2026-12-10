@@ -11,7 +11,7 @@ export function StatusButtons({ id, current }: { id: number; current: Status }) 
       {(Object.keys(STATUSES) as Status[]).map((s) => (
         <button
           key={s}
-          className={s === current ? "chip active" : "chip"}
+          className={s === current ? "pill active" : "pill"}
           disabled={pending || s === current}
           onClick={() => start(() => setStatus(id, s))}
         >

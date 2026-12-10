@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hors ligne · Problem Hunter</title>
+<style>
+  body{margin:0;min-height:100vh;display:grid;place-items:center;background:#fbfaf7;color:#161615;
+       font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;text-align:center;padding:24px}
+  h1{font-family:ui-serif,Georgia,serif;font-size:26px;margin:16px 0 6px}
+  p{color:#6f6b63;margin:0 0 20px}
+  button{border:0;border-radius:999px;background:#161615;color:#fbfaf7;padding:10px 20px;font:inherit}
+  @media (prefers-color-scheme:dark){body{background:#121211;color:#efede8}p{color:#9c978d}button{background:#efede8;color:#121211}}
+</style>
+</head>
+<body>
+  <div>
+    <img src="/icons/icon-192.png" width="72" height="72" alt="">
+    <h1>Pas de connexion</h1>
+    <p>Les pages déjà ouvertes restent lisibles.<br>Celle-ci n'a pas encore été chargée.</p>
+    <button onclick="location.reload()">Réessayer</button>
+  </div>
+</body>
+</html>
