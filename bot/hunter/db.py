@@ -46,7 +46,9 @@ def save_embedding(conn: psycopg.Connection, problem_id: int, vector) -> None:
 def fetch_unclassified(conn: psycopg.Connection, limit: int = 50) -> list[tuple[int, str, str]]:
     with conn.cursor() as cur:
         cur.execute(
-            "SELECT id, title, coalesce(body, '') FROM problems WHERE category IS NULL ORDER BY score DESC LIMIT %s",
+            """SELECT id, title, coalesce(body, '') FROM problems
+                WHERE classified_by IS DISTINCT FROM 'llm'
+                ORDER BY score DESC LIMIT %s""",
             (limit,),
         )
         return cur.fetchall()
@@ -55,7 +57,8 @@ def fetch_unclassified(conn: psycopg.Connection, limit: int = 50) -> list[tuple[
 def save_classification(conn: psycopg.Connection, problem_id: int, data: dict) -> None:
     conn.execute(
         """UPDATE problems
-              SET category = %s, difficulty = %s, interest = %s, summary = %s, kind = coalesce(%s, kind)
+              SET category = %s, difficulty = %s, interest = %s, summary = %s, kind = coalesce(%s, kind),
+                  classified_by = 'llm'
             WHERE id = %s""",
         (
             data.get("category"),
@@ -65,4 +68,17 @@ def save_classification(conn: psycopg.Connection, problem_id: int, data: dict) -
             data.get("kind") if data.get("kind") in ("probleme", "idee") else None,
             problem_id,
         ),
+    )
+
+
+def fetch_uncategorized(conn: psycopg.Connection) -> list[tuple[int, str, str, list[str]]]:
+    with conn.cursor() as cur:
+        cur.execute("SELECT id, title, coalesce(body, ''), tags FROM problems WHERE category IS NULL")
+        return cur.fetchall()
+
+
+def save_rule_category(conn: psycopg.Connection, problem_id: int, category: str) -> None:
+    conn.execute(
+        "UPDATE problems SET category = %s, classified_by = 'regles' WHERE id = %s AND category IS NULL",
+        (category, problem_id),
     )

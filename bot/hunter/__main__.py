@@ -7,7 +7,7 @@ import sys
 
 import httpx
 
-from . import config, db, enrich
+from . import config, db, enrich, rules
 from .sources import ALL_SOURCES
 
 
@@ -41,7 +41,13 @@ def main() -> int:
         embedded += len(rows)
     print(f"Embeddings calculés : {embedded}")
 
-    # 3. Classement (seulement si une clé LLM est configurée)
+    # 3a. Classement gratuit par mots-clés, pour que les rubriques ne soient jamais vides
+    rows = db.fetch_uncategorized(conn)
+    for pid, title, body, tags in rows:
+        db.save_rule_category(conn, pid, rules.categorize(title, body, tags))
+    print(f"Classés par mots-clés : {len(rows)}")
+
+    # 3b. Classement fin par LLM (seulement si une clé est configurée) ; remplace celui par mots-clés
     if config.ANTHROPIC_API_KEY:
         done = 0
         for pid, title, body in db.fetch_unclassified(conn):

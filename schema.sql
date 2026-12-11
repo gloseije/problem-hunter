@@ -26,6 +26,7 @@ CREATE TABLE problems (
                CHECK (status IN ('a_lire','interessant','en_cours','resolu','ignore')),
   notes        TEXT,
   -- 'probleme' (à résoudre) ou 'idee' (outil qui n'existe pas encore)
+  classified_by TEXT CHECK (classified_by IN ('regles','llm')),  -- qui a choisi la catégorie
   kind         TEXT NOT NULL DEFAULT 'probleme' CHECK (kind IN ('probleme','idee')),
   UNIQUE (source, external_id)
 );
