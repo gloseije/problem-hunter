@@ -66,6 +66,8 @@ Le bot repère aussi des idées, rangées dans la rubrique **Idées** :
 | GitHub `open-source-ideas/ideas` | une issue = une idée de projet open source |
 | Forums Obsidian, n8n, OpenAI (« Feature requests ») | fonctionnalités demandées : idées de plugins, d'extensions ou d'outils à côté |
 | Software Recommendations (Stack Exchange) | recherches de logiciel restées sans réponse : l'outil n'existe peut-être pas |
+| Y Combinator — Requests for Startups | les idées que YC veut financer (une par saison) |
+| a16z — Big Ideas | chaque décembre, une idée par investisseur pour l'année suivante |
 
 Le LLM peut aussi requalifier un problème en idée. Écartés après essai : les recherches GitHub par étiquette « idea » (surtout des tâches internes à des projets), Lobsters (interdit la collecte automatique), les forums Cursor et Logseq (inaccessibles).
 

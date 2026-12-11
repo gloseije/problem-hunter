@@ -96,6 +96,7 @@ button { font: inherit; color: inherit; }
 .src-stackoverflow { color: #e07a1f; }
 .src-hackernews { color: #f0652f; }
 .src-discourse { color: #12937f; }
+.src-vc { color: #2563c9; }
 .rubrique { color: var(--ink-2); font-weight: 600; }
 .idea-badge {
   background: #f6c344; color: #2b2100; font-weight: 700; font-size: 11px; letter-spacing: 0.04em;

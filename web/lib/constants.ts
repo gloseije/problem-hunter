@@ -10,7 +10,7 @@ export const STATUSES = {
 
 export type Status = keyof typeof STATUSES;
 
-export const SOURCES = ["github", "stackoverflow", "hackernews", "discourse"] as const;
+export const SOURCES = ["github", "stackoverflow", "hackernews", "discourse", "vc"] as const;
 export type Source = (typeof SOURCES)[number];
 
 export const SOURCE_LABELS: Record<Source, string> = {
@@ -18,6 +18,7 @@ export const SOURCE_LABELS: Record<Source, string> = {
   stackoverflow: "Stack Overflow",
   hackernews: "Hacker News",
   discourse: "Forums",
+  vc: "Investisseurs",
 };
 
 export const CATEGORIES = ["ia", "outils-dev", "web", "donnees", "infra", "mobile", "autre"] as const;

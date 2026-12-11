@@ -3,3 +3,4 @@ psycopg[binary]>=3.2
 pgvector>=0.3
 fastembed>=0.4
 anthropic>=0.40
+beautifulsoup4>=4.12

@@ -57,7 +57,7 @@ def fetch_unclassified(conn: psycopg.Connection, limit: int = 50) -> list[tuple[
 def save_classification(conn: psycopg.Connection, problem_id: int, data: dict) -> None:
     conn.execute(
         """UPDATE problems
-              SET category = %s, difficulty = %s, interest = %s, summary = %s, kind = coalesce(%s, kind),
+              SET category = %s, difficulty = %s, interest = %s, summary = %s, kind = CASE WHEN %s = 'idee' THEN 'idee' ELSE kind END,  -- le LLM peut promouvoir en idée, jamais l'inverse
                   classified_by = 'llm'
             WHERE id = %s""",
         (
@@ -65,7 +65,7 @@ def save_classification(conn: psycopg.Connection, problem_id: int, data: dict) -
             data.get("difficulty"),
             data.get("interest"),
             data.get("summary"),
-            data.get("kind") if data.get("kind") in ("probleme", "idee") else None,
+            data.get("kind"),
             problem_id,
         ),
     )
