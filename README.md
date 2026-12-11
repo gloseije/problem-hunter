@@ -58,7 +58,16 @@ DATABASE_URL=... npm run dev
 
 ## Idées de projets
 
-Le bot repère aussi les idées : commentaires Hacker News contenant « I wish there was », « someone should build », « I would pay for »…, et les issues du dépôt `open-source-ideas/ideas`. Le LLM peut aussi requalifier un problème en idée. Elles ont leur rubrique **Idées** dans l'app.
+Le bot repère aussi des idées, rangées dans la rubrique **Idées** :
+
+| Source | Ce qu'on y trouve |
+|---|---|
+| Hacker News | commentaires et posts avec « I wish there was », « I would pay for », « tool you wish existed »… |
+| GitHub `open-source-ideas/ideas` | une issue = une idée de projet open source |
+| Forums Obsidian, n8n, OpenAI (« Feature requests ») | fonctionnalités demandées : idées de plugins, d'extensions ou d'outils à côté |
+| Software Recommendations (Stack Exchange) | recherches de logiciel restées sans réponse : l'outil n'existe peut-être pas |
+
+Le LLM peut aussi requalifier un problème en idée. Écartés après essai : les recherches GitHub par étiquette « idea » (surtout des tâches internes à des projets), Lobsters (interdit la collecte automatique), les forums Cursor et Logseq (inaccessibles).
 
 ## Personnaliser
 

@@ -1,8 +1,10 @@
-"""Idées de projets : des gens qui disent « j'aimerais qu'il existe… » ou « je paierais pour… ».
+"""Idées de projets : des besoins exprimés pour lesquels aucun outil ne semble exister.
 
-Deux sources :
-- les commentaires et posts Hacker News qui contiennent ces phrases ;
-- les issues du dépôt GitHub open-source-ideas/ideas, où chaque issue est une idée de projet.
+Sources :
+- Hacker News : commentaires et posts contenant « I wish there was », « I would pay for »… ;
+- GitHub : dépôt open-source-ideas/ideas ;
+- forums Discourse : catégories « Feature requests » (Obsidian, n8n, OpenAI) ;
+- Software Recommendations (Stack Exchange) : recherches de logiciel restées sans réponse.
 """
 
 import html
@@ -100,9 +102,78 @@ def _github_ideas(client: httpx.Client) -> list[Problem]:
     return ideas
 
 
+def _forum_ideas(client: httpx.Client) -> list[Problem]:
+    ideas: list[Problem] = []
+    for base, path, label in config.IDEA_FORUMS:
+        host = base.split("//", 1)[1]
+        try:
+            r = client.get(f"{base}{path}.json")
+            r.raise_for_status()
+        except httpx.HTTPError as e:
+            print(f"  ! idées {label} : {e}")
+            continue
+        for t in r.json().get("topic_list", {}).get("topics", [])[: config.PER_QUERY]:
+            if t.get("pinned") or t.get("closed") or t.get("archived"):
+                continue
+            ideas.append(
+                Problem(
+                    source="discourse",
+                    external_id=f"{host}:{t['id']}",
+                    url=f"{base}/t/{t['slug']}/{t['id']}",
+                    title=t["title"],
+                    body=_clean(t.get("excerpt")),
+                    tags=["idee", "feature-request", label],
+                    score=(t.get("like_count") or 0) + (t.get("reply_count") or 0) + (t.get("views") or 0) // 100,
+                    posted_at=datetime.fromisoformat(t["created_at"].replace("Z", "+00:00")),
+                    kind="idee",
+                )
+            )
+    return ideas
+
+
+def _softwarerecs_ideas(client: httpx.Client) -> list[Problem]:
+    ideas: list[Problem] = []
+    for page in range(1, config.SOFTWARERECS_PAGES + 1):
+        r = client.get(
+            "https://api.stackexchange.com/2.3/questions/unanswered",
+            params={
+                "site": "softwarerecs",
+                "sort": "creation",
+                "order": "desc",
+                "pagesize": config.PER_QUERY,
+                "page": page,
+                "filter": "withbody",
+            },
+        )
+        r.raise_for_status()
+        for item in r.json().get("items", []):
+            ideas.append(
+                Problem(
+                    source="stackoverflow",
+                    external_id=f"softwarerecs:{item['question_id']}",
+                    url=item["link"],
+                    title=html.unescape(item["title"]),
+                    body=_clean(item.get("body")),
+                    tags=["idee", "softwarerecs", *item.get("tags", [])],
+                    score=item.get("score", 0) + item.get("view_count", 0) // 100,
+                    author=(item.get("owner") or {}).get("display_name"),
+                    posted_at=datetime.fromtimestamp(item["creation_date"], tz=timezone.utc),
+                    kind="idee",
+                )
+            )
+        if not r.json().get("has_more"):
+            break
+    return ideas
+
+
 def collect_ideas(client: httpx.Client) -> list[Problem]:
     ideas: list[Problem] = []
-    for name, fn in (("hackernews", _hackernews_ideas), ("github", _github_ideas)):
+    for name, fn in (
+        ("hackernews", _hackernews_ideas),
+        ("github", _github_ideas),
+        ("forums", _forum_ideas),
+        ("softwarerecs", _softwarerecs_ideas),
+    ):
         try:
             ideas.extend(fn(client))
         except httpx.HTTPError as e:

@@ -20,7 +20,7 @@ def main() -> int:
 
     # 1. Collecte
     total_new = 0
-    with httpx.Client(timeout=30, headers={"User-Agent": config.USER_AGENT}) as client:
+    with httpx.Client(timeout=30, follow_redirects=True, headers={"User-Agent": config.USER_AGENT}) as client:
         for name, collect in ALL_SOURCES:
             try:
                 problems = collect(client)

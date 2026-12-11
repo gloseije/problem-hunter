@@ -47,11 +47,31 @@ IDEA_PHRASES = [
     "i would pay for",
     "why is there no",
     "is there a tool that",
+    "tool you wish existed",
+    "wish existed",
+    "would love a tool",
+    "is there an app that",
+    "why doesn't anyone",
 ]
 
 # Idées : dépôts GitHub où chaque issue est une idée de projet.
 GITHUB_IDEA_QUERIES = [
+    # Les recherches par étiquette (« idea », « project idea ») ramènent surtout des tâches
+    # internes à des projets existants : trop de bruit, donc écartées.
     "repo:open-source-ideas/ideas is:issue is:open",
 ]
+
+# Idées : catégories « demandes de fonctionnalités » de forums Discourse.
+# (adresse du forum, chemin de la catégorie, nom court). Chaque demande = une idée
+# de plugin, d'extension ou d'outil à côté du logiciel.
+IDEA_FORUMS = [
+    ("https://forum.obsidian.md", "/c/feature-requests/8", "Obsidian"),
+    ("https://community.n8n.io", "/c/feature-requests/5", "n8n"),
+    ("https://community.openai.com", "/c/24", "OpenAI"),
+]
+
+# Idées : questions sans réponse sur Software Recommendations (Stack Exchange) :
+# quelqu'un cherche un logiciel et personne n'en a trouvé.
+SOFTWARERECS_PAGES = 2
 
 USER_AGENT = "problem-hunter/0.1 (projet d'apprentissage personnel)"
